@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Quiniela Mundialista | Primera Fase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 1.2rem;
+      color: #f0f3e8;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      background: gold;
+      background: linear-gradient(135deg, #f9e45b, #ffb347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* cards */
+    .card {
+      background: rgba(255,248,225,0.95);
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.4);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      color: #1e2a2a;
+      transition: all 0.2s;
+    }
+
+    .card h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-left: 6px solid #f5b042;
+      padding-left: 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 1.6rem;
+      color: #1f3b2c;
+    }
+
+    /* partidos grid */
+    .matches-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .match-row {
+      background: #ffffffdd;
+      background: #fef9ef;
+      border-radius: 60px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: 0.1s;
+      border: 1px solid #ffe1a0;
+    }
+
+    .teams {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: bold;
+      font-size: 1rem;
+      min-width: 180px;
+      flex: 2;
+    }
+
+    .team {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f7f2e0;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    .team span:first-child {
+      font-size: 1.6rem;
+    }
+
+    .vs-badge {
+      font-size: 0.8rem;
+      background: #c49a6c;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 30px;
+      font-weight: bold;
+    }
+
+    .selector {
+      display: flex;
+      gap: 0.8rem;
+      background: #e9e0cf;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      align-items: center;
+    }
+
+    .selector label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff3e0;
+      padding: 5px 12px;
+      border-radius: 40px;
+      transition: 0.1s;
+      font-size: 0.9rem;
+    }
+
+    input[type="radio"] {
+      accent-color: #d48f3b;
+      width: 18px;
+      height: 18px;
+      margin-right: 4px;
+      cursor: pointer;
+    }
+
+    .selector label:has(input:checked) {
+      background: #ffcf8a;
+      box-shadow: inset 0 0 0 1px #b95f1a;
+      color: #3b2a1f;
+    }
+
+    /* formulario participante */
+    .participant-name-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      margin-bottom: 1.8rem;
+      background: #f3ecdb;
+      padding: 1rem;
+      border-radius: 40px;
+    }
+
+    .input-group {
+      flex: 2;
+      min-width: 180px;
+    }
+
+    .input-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      color: #2c472e;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 60px;
+      border: none;
+      background: white;
+      font-size: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #ffb347;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 60px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #2c2b26;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    button i { font-style: normal; font-weight: bold; font-size: 1.1rem; }
+
+    button:hover {
+      transform: scale(0.97);
+      background: #f5a131;
+    }
+
+    .btn-warning {
+      background: #aa6f3c;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #b13e3e;
+      color: white;
+    }
+
+    .btn-success {
+      background: #2c7a47;
+      color: white;
+    }
+
+    /* tabla participantes */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 24px;
+      background: #fff8ed;
+      padding: 0.2rem;
+    }
+
+    .participants-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      min-width: 700px;
+    }
+
+    .participants-table th, .participants-table td {
+      border-bottom: 1px solid #eeddbb;
+      padding: 10px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .participants-table th {
+      background: #e7dbbc;
+      color: #2c3e2b;
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+    }
+
+    .participants-table td {
+      background: #fffcf5;
+    }
+
+    .participant-name-cell {
+      font-weight: bold;
+      background: #fff2e0;
+      text-align: left;
+      padding-left: 12px;
+    }
+
+    .delete-participant {
+      background: none;
+      box-shadow: none;
+      color: #c0392b;
+      font-weight: bold;
+      padding: 4px 8px;
+      font-size: 1.2rem;
+    }
+
+    .badge-pick {
+      background: #e9e0cf;
+      border-radius: 30px;
+      padding: 4px 8px;
+      display: inline-block;
+      min-width: 32px;
+      font-weight: bold;
+    }
+
+    .import-area {
+      margin-top: 1rem;
+      background: #e9dfcb;
+      border-radius: 28px;
+      padding: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 24px;
+      border: none;
+      padding: 10px;
+      font-family: monospace;
+      background: #fff6e8;
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      margin-top: 2rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 760px) {
+      .match-row {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 28px;
+        gap: 8px;
+      }
+      .selector {
+        justify-content: center;
+      }
+      .teams {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>⚽ QUINIELA MUNDIALISTA ⚽</h1>
+    <p>🇦🇷 Primera Fase | Elige L - E - V y comparte con amigos</p>
+  </div>
+
+  <!-- SECCIÓN PRONÓSTICO PERSONAL -->
+  <div class="card">
+    <h2>📝 Tu Pronóstico</h2>
+    <div class="participant-name-area">
+      <div class="input-group">
+        <label>👤 Tu nombre (participante)</label>
+        <input type="text" id="participantNameInput" placeholder="Ej: Carlos, Laura, Juan" autocomplete="off">
+      </div>
+      <div class="btn-group">
+        <button id="saveDraftBtn">💾 Guardar mi quiniela</button>
+        <button id="copyToHostBtn">📋 Copiar para enviar al organizador</button>
+        <button id="whatsappSendBtn">📲 Enviar por WhatsApp</button>
+      </div>
+    </div>
+
+    <div id="matchesContainer" class="matches-grid">
+      <!-- Los partidos se inyectan dinámicamente con JS -->
+    </div>
+    <div style="margin-top: 1rem; font-size: 0.75rem; text-align: center; background: #faf0df; border-radius: 40px; padding: 8px;">
+      💡 Selecciona <strong>L</strong> (local gana) , <strong>E</strong> (empate) , <strong>V</strong> (visitante gana)
+    </div>
+  </div>
+
+  <!-- SECCIÓN ADMINISTRADOR / TABLA DE PARTICIPANTES -->
+  <div class="card">
+    <h2>🏆 Tabla de Participantes 🏆</h2>
+    <p style="margin-bottom: 12px;">Aquí se registrarán todos los pronósticos recibidos (copias que te envíen por WhatsApp). Cada participante aparece con sus picks.</p>
+    <div class="table-wrapper">
+      <table class="participants-table" id="participantsTable">
+        <thead id="tableHeader">
+          <tr><th>Participante</th><th colspan="14">Pronósticos por partido (L/E/V)</th><th>Acción</th></tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="16" style="text-align:center;">Aún sin participantes. Importa predicciones desde el área inferior.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Área de importación manual / desde mensaje -->
+    <div class="import-area">
+      <label><strong>📩 Pegar aquí el texto recibido del participante (copiado con "Copiar para enviar")</strong></label>
+      <textarea id="importText" rows="2" placeholder='Ejemplo: Carlos: L,E,V,L,E,V,L,E,V,L,E,V,L,E  (14 valores separados por comas)&#10;También formato "Nombre|L,E,V,..." '></textarea>
+      <div style="display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
+        <button id="importParticipantBtn" class="btn-success">➕ Agregar participante a la tabla</button>
+        <button id="clearAllParticipantsBtn" class="btn-danger">🗑️ Borrar todos los participantes</button>
+        <button id="exportAllBtn" class="btn-warning">📎 Exportar copia de seguridad (JSON)</button>
+      </div>
+      <p style="margin-top: 10px; font-size: 0.7rem;">⭐ IMPORTANTE: Cada participante debe usar "Copiar para enviar al organizador" y enviarte ese texto por WhatsApp. Tú lo pegas aquí y das en "Agregar participante". La tabla se guarda automáticamente.</p>
+    </div>
+  </div>
+
+  <!-- botón para compartir enlace de la quiniela por WhatsApp -->
+  <div style="text-align: center; margin-bottom: 1rem;">
+    <button id="shareLinkBtn" style="background:#25D366; color:white; font-size:1rem;">📢 Compartir enlace de la quiniela por WhatsApp</button>
+  </div>
+  <footer>
+    🏅 Los partidos corresponden a la primera fase del Mundial según tu imagen. Cada participante guarda sus picks y los envía al organizador. ¡Diversión garantizada!
+  </footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // LISTA DE PARTIDOS (nombre local, nombre visitante, emoji local, emoji visitante)
+  // Basados directamente en la imagen proporcionada
+  const matches = [
+    { local: "México", visit: "Sudáfrica", flagLocal: "🇲🇽", flagVisit: "🇿🇦" },
+    { local: "Rep. Corea", visit: "Chequia", flagLocal: "🇰🇷", flagVisit: "🇨🇿" },
+    { local: "Canadá", visit: "Bosnia", flagLocal: "🇨🇦", flagVisit: "🇧🇦" },
+    { local: "E.U.A.", visit: "Paraguay", flagLocal: "🇺🇸", flagVisit: "🇵🇾" },
+    { local: "Brasil", visit: "Marruecos", flagLocal: "🇧🇷", flagVisit: "🇲🇦" },
+    { local: "Australia", visit: "Turquía", flagLocal: "🇦🇺", flagVisit: "🇹🇷" },
+    { local: "Países Bajos", visit: "Japón", flagLocal: "🇳🇱", flagVisit: "🇯🇵" },
+    { local: "Costa Marf", visit: "Ecuador", flagLocal: "🇨🇮", flagVisit: "🇪🇨" },
+    { local: "Suecia", visit: "Túnez", flagLocal: "🇸🇪", flagVisit: "🇹🇳" },
+    { local: "Bélgica", visit: "Egipto", flagLocal: "🇧🇪", flagVisit: "🇪🇬" },
+    { local: "Irán", visit: "Nva Zelanda", flagLocal: "🇮🇷", flagVisit: "🇳🇿" },
+    { local: "Francia", visit: "Senegal", flagLocal: "🇫🇷", flagVisit: "🇸🇳" },
+    { local: "Inglaterra", visit: "Croacia", flagLocal: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", flagVisit: "🇭🇷" },
+    { local: "Ghana", visit: "Panamá", flagLocal: "🇬🇭", flagVisit: "🇵🇦" }
+  ];
+
+  // Almacenamiento local: participantes = [ { name, picks: ["L","E","V",...14] } ]
+  let participantsArray = [];
+
+  // Variable para almacenar picks actuales en la UI del participante (radio buttons)
+  let currentParticipantPicks = new Array(14).fill(null); // null o "L","E","V"
+
+  // Referencias DOM
+  const matchesContainer = document.getElementById('matchesContainer');
+  const participantNameInput = document.getElementById('participantNameInput');
+  const saveDraftBtn = document.getElementById('saveDraftBtn');
+  const copyToHostBtn = document.getElementById('copyToHostBtn');
+  const whatsappSendBtn = document.getElementById('whatsappSendBtn');
+  const importParticipantBtn = document.getElementById('importParticipantBtn');
+  const importText = document.getElementById('importText');
+  const clearAllParticipantsBtn = document.getElementById('clearAllParticipantsBtn');
+  const exportAllBtn = document.getElementById('exportAllBtn');
+  const shareLinkBtn = document.getElementById('shareLinkBtn');
+  const tableBody = document.getElementById('tableBody');
+
+  // ====================== RENDER PARTIDOS (con selectores) ==================
+  function renderMatches() {
+    matchesContainer.innerHTML = '';
+    matches.forEach((match, idx) => {
+      const row = document.createElement('div');
+      row.className = 'match-row';
+      row.setAttribute('data-match-idx', idx);
+      
+      // Equipos
+      const teamsDiv = document.createElement('div');
+      teamsDiv.className = 'teams';
+      teamsDiv.innerHTML = `
+        <div class="team"><span>${match.flagLocal}</span> <span>${match.local}</span></div>
+        <span class="vs-badge">VS</span>
+        <div class="team"><span>${match.flagVisit}</span> <span>${match.visit}</span></div>
+      `;
+      
+      // Selector L/E/V
+      const selectorDiv = document.createElement('div');
+      selectorDiv.className = 'selector';
+      const radioName = `match_${idx}`;
+      const options = ['L', 'E', 'V'];
+      options.forEach(opt => {
+        const label = document.createElement('label');
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = radioName;
+        radio.value = opt;
+        radio.addEventListener('change', (e) => {
+          if (e.target.checked) {
+            currentParticipantPicks[idx] = opt;
+          }
+        });
+        let textLabel = '';
+        if (opt === 'L') textLabel = `L (${match.local})`;
+        else if (opt === 'E') textLabel = `E (Empate)`;
+        else textLabel = `V (${match.visit})`;
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(textLabel));
+        selectorDiv.appendChild(label);
+      });
+      
+      row.appendChild(teamsDiv);
+      row.appendChild(selectorDiv);
+      matchesContainer.appendChild(row);
+    });
+  }
+
+  // Sincronizar radios con array currentParticipantPicks (después de cargar draft)
+  function syncRadiosFromPicks() {
+    for (let i = 0; i < matches.length; i++) {
+      const radios = document.getElementsByName(`match_${i}`);
+      const selectedVal = currentParticipantPicks[i];
+      if (selectedVal) {
+        for (let radio of radios) {
+          if (radio.value === selectedVal) {
+            radio.checked = true;
+            break;
+          }
+        }
+      } else {
+        // desmarcar todos
+        for (let radio of radios) radio.checked = false;
+      }
+    }
+  }
+
+  // Obtener picks desde los radios (actualiza currentParticipantPicks)
+  function refreshPicksFromDom() {
+    for (let i = 0; i < matches.length; i++) {
+      const radios = document.getElementsByName(`match_${i}`);
+      let selected = null;
+      for (let radio of radios) {
+        if (radio.checked) {
+          selected = radio.value;
+          break;
+        }
+      }
+      currentParticipantPicks[i] = selected;
+    }
+  }
+
+  // ================ GESTIÓN PARTICIPANTES (localStorage) =================
+  function saveParticipantsToLocal() {
+    localStorage.setItem('quiniela_participants', JSON.stringify(participantsArray));
+  }
+
+  function loadParticipantsFromLocal() {
+    const stored = localStorage.getItem('quiniela_participants');
+    if (stored) {
+      try {
+        participantsArray = JSON.parse(stored);
+      } catch(e) { participantsArray = []; }
+    } else {
+      participantsArray = [];
+    }
+    renderTable();
+  }
+
+  // Renderizar tabla de participantes (con 14 partidos)
+  function renderTable() {
+    if (!tableBody) return;
+    if (!participantsArray.length) {
+      tableBody.innerHTML = '<tr><td colspan="16" style="text-align:center;">📭 No hay participantes aún. Importa quinielas desde el área de abajo.</td></tr>';
+      return;
+    }
+    // Crear encabezado dinámico con abreviaturas
+    const thead = document.getElementById('tableHeader');
+    if (thead) {
+      let headerRow = '<tr><th>Participante</th>';
+      for (let i = 0; i < matches.length; i++) {
+        const m = matches[i];
+        headerRow += `<th title="${m.local} vs ${m.visit}">${i+1}</th>`;
+      }
+      headerRow += '<th>🗑️</th></tr>';
+      thead.innerHTML = headerRow;
+    }
+    
+    let html = '';
+    participantsArray.forEach((p, idx) => {
+      html += `<tr>
+        <td class="participant-name-cell">${escapeHtml(p.name)}</td>`;
+      for (let i = 0; i < matches.length; i++) {
+        let pick = (p.picks && p.picks[i]) ? p.picks[i] : '—';
+        let classBadge = 'badge-pick';
+        let extraStyle = '';
+        if (pick === 'L') extraStyle = 'background:#b5e3b5;';
+        else if (pick === 'E') extraStyle = 'background:#ffe2a4;';
+        else if (pick === 'V') extraStyle = 'background:#ffc1b3;';
+        html += `<td><span class="${classBadge}" style="${extraStyle}">${pick}</span></td>`;
+      }
+      html += `<td><button class="delete-participant" data-idx="${idx}" style="background:transparent; font-size:1.2rem;">❌</button></td>
+      </tr>`;
+    });
+    tableBody.innerHTML = html;
+    // Agregar eventos de eliminación individual
+    document.querySelectorAll('.delete-participant').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(btn.getAttribute('data-idx'));
+        if (!isNaN(idx)) {
+          participantsArray.splice(idx, 1);
+          saveParticipantsToLocal();
+          renderTable();
+        }
+      });
+    });
+  }
+
+  // Agregar un nuevo participante (evita duplicados opcionales, pero se permite mismo nombre)
+  function addParticipant(name, picksArray) {
+    if (!name || name.trim() === "") {
+      alert("❌ El nombre del participante es obligatorio");
+      return false;
+    }
+    if (!picksArray || picksArray.length !== matches.length) {
+      alert(`❌ Debes tener exactamente ${matches.length} pronósticos (L/E/V). Revisa el formato.`);
+      return false;
+    }
+    // validar que cada pick sea válido
+    for (let pick of picksArray) {
+      if (pick !== 'L' && pick !== 'E' && pick !== 'V') {
+        alert(`❌ Valor inválido: ${pick}. Sólo se permite L, E, V`);
+        return false;
+      }
+    }
+    participantsArray.push({ name: name.trim(), picks: [...picksArray] });
+    saveParticipantsToLocal();
+    renderTable();
+    return true;
+  }
+
+  // ================ FUNCIONES PARA PARTICIPANTE (copiar, enviar, guardar borrador) =========
+  function getCurrentPicksForExport() {
+    refreshPicksFromDom();
+    // validar que todos los picks estén seleccionados (opcional, pero mejor avisar)
+    const missing = currentParticipantPicks.some(p => p === null);
+    if (missing) {
+      if (confirm("⚠️ Tienes partidos sin marcar (sin L/E/V). ¿Deseas continuar igual? Los no seleccionados se enviarán como '—' , pero el organizador necesita todos.")) {
+        // Rellenamos con 'L' por defecto? pero mejor marcar que quedan vacíos pero no se permite en importación
+        alert("El organizador espera 14 valores exactos (L/E/V). Asegúrate de completar todos antes de copiar.");
+        return null;
+      } else {
+        return null;
+      }
+    }
+    return currentParticipantPicks.map(p => p);
+  }
+
+  // Generar texto para organizador: "Nombre: L,E,V,L,E,V,..."
+  function generateExportText() {
+    const participantName = participantNameInput.value.trim();
+    if (!participantName) {
+      alert("✏️ Escribe tu nombre antes de copiar/enviar");
+      return null;
+    }
+    const picks = getCurrentPicksForExport();
+    if (!picks) return null;
+    const picksStr = picks.join(',');
+    return `${participantName}: ${picksStr}`;
+  }
+
+  copyToHostBtn.addEventListener('click', () => {
+    const exportText = generateExportText();
+    if (!exportText) return;
+    navigator.clipboard.writeText(exportText).then(() => {
+      alert("✅ Texto copiado al portapapeles. Envíalo por WhatsApp al organizador (él lo pegará en el área de importación).");
+    }).catch(() => alert("No se pudo copiar, copia manualmente"));
+  });
+
+  whatsappSendBtn.addEventListener('click', () => {
+    const exportText = generateExportText();
+    if (!exportText) return;
+    const message = `🎯 *MI QUINIELA MUNDIAL* 🎯\n${exportText}\n\n👉 Enlace para participar: ${window.location.href}`;
+    const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  });
+
+  // Guardar borrador local del participante (nombre + picks actuales)
+  saveDraftBtn.addEventListener('click', () => {
+    const name = participantNameInput.value.trim();
+    if (!name) { alert("Ingresa tu nombre para guardar borrador"); return; }
+    refreshPicksFromDom();
+    const anyMissing = currentParticipantPicks.some(p => p === null);
+    if (anyMissing) {
+      if (!confirm("Algunos partidos no tienen pronóstico. ¿Guardar de todas formas? Luego podrás completarlos.")) return;
+    }
+    const draft = {
+      name: name,
+      picks: currentParticipantPicks.slice()
+    };
+    localStorage.setItem('quiniela_draft', JSON.stringify(draft));
+    alert(`Borrador guardado para "${name}" ✅`);
+  });
+
+  function loadDraftFromLocal() {
+    const draftRaw = localStorage.getItem('quiniela_draft');
+    if (draftRaw) {
+      try {
+        const draft = JSON.parse(draftRaw);
+        if (draft.name) participantNameInput.value = draft.name;
+        if (draft.picks && draft.picks.length === matches.length) {
+          for (let i = 0; i < matches.length; i++) {
+            currentParticipantPicks[i] = draft.picks[i];
+          }
+          syncRadiosFromPicks();
+        }
+      } catch(e) {}
+    }
+  }
+
+  // =============== IMPORTAR PARTICIPANTE DESDE TEXTO ==================
+  function parseImportText(text) {
+    let trimmed = text.trim();
+    // separar nombre y picks: formato "Nombre: L,E,V,..."  o "Nombre|L,E,V,..."
+    let namePart = '';
+    let picksPart = '';
+    if (trimmed.includes(':')) {
+      const splitIdx = trimmed.indexOf(':');
+      namePart = trimmed.substring(0, splitIdx).trim();
+      picksPart = trimmed.substring(splitIdx+1).trim();
+    } else if (trimmed.includes('|')) {
+      const splitIdx = trimmed.indexOf('|');
+      namePart = trimmed.substring(0, splitIdx).trim();
+      picksPart = trimmed.substring(splitIdx+1).trim();
+    } else {
+      // quizá solo línea de comas, pedimos nombre aparte? pero fallback
+      const parts = trimmed.split(/[\s,]+/);
+      if (parts.length > 0 && (parts[0].match(/[a-zA-Záéíóúñ]/i))) {
+        namePart = parts[0];
+        picksPart = parts.slice(1).join(',');
+      } else {
+        return null;
+      }
+    }
+    if (!namePart || !picksPart) return null;
+    let rawPicks = picksPart.split(',').map(p => p.trim().toUpperCase());
+    rawPicks = rawPicks.filter(p => p !== '');
+    if (rawPicks.length !== matches.length) {
+      alert(`Error: se esperaban ${matches.length} picks, pero se encontraron ${rawPicks.length}. Formato correcto: "Nombre: L,E,V,L,E,V,..."`);
+      return null;
+    }
+    // validar cada pick
+    for (let p of rawPicks) {
+      if (p !== 'L' && p !== 'E' && p !== 'V') {
+        alert(`Pick inválido: "${p}". Solo se permite L, E, V.`);
+        return null;
+      }
+    }
+    return { name: namePart, picks: rawPicks };
+  }
+
+  importParticipantBtn.addEventListener('click', () => {
+    const rawText = importText.value.trim();
+    if (!rawText) { alert("Pega el texto del participante en el área de texto."); return; }
+    const parsed = parseImportText(rawText);
+    if (parsed) {
+      if (addParticipant(parsed.name, parsed.picks)) {
+        importText.value = '';
+        alert(`¡Pronóstico de ${parsed.name} agregado exitosamente!`);
+      }
+    } else {
+      alert("Formato no reconocido. Debe ser similar a:\nJuan: L,E,V,L,E,V,L,E,V,L,E,V,L,E\n(o separado por '|')");
+    }
+  });
+
+  clearAllParticipantsBtn.addEventListener('click', () => {
+    if (confirm("⚠️ ¿Eliminar TODOS los participantes registrados? Esta acción no se puede deshacer.")) {
+      participantsArray = [];
+      saveParticipantsToLocal();
+      renderTable();
+    }
+  });
+
+  exportAllBtn.addEventListener('click', () => {
+    const dataStr = JSON.stringify(participantsArray, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `quiniela_participantes_${new Date().toISOString().slice(0,19)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Compartir enlace por WhatsApp (para que todos accedan)
+  shareLinkBtn.addEventListener('click', () => {
+    const currentUrl = window.location.href;
+    const msg = `📢 *QUINIELA MUNDIALISTA* 📢\nCompleta tu pronóstico en este enlace y envíame tus picks (L/E/V):\n${currentUrl}\n¡Anímate a participar!`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+  });
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Inicializar toda la app
+  function init() {
+    renderMatches();
+    loadParticipantsFromLocal();
+    loadDraftFromLocal();
+    // sincronizar picks actuales desde el draft inicial
+    refreshPicksFromDom();
+    syncRadiosFromPicks();
+    // Evento para mantener actualizado currentParticipantPicks cuando cambian radios
+    // ya tenemos listeners por cada radio en renderMatches, pero también podemos agregar un evento delegado
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.type === 'radio' && e.target.name && e.target.name.startsWith('match_')) {
+        refreshPicksFromDom();
+      }
+    });
+  }
+
+  init();
+</script>
+</body>
+</html>
